@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Neha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at center,#3a0f1e,#050506);
+font-family:'Poppins',sans-serif;
+color:white;
+overflow:hidden;
+}
+
+/* floating hearts */
+.heart{
+position:absolute;
+color:#ff8fab;
+font-size:14px;
+animation:float 8s linear infinite;
+opacity:.6;
+}
+
+@keyframes float{
+0%{transform:translateY(40px);opacity:0}
+20%{opacity:.8}
+100%{transform:translateY(-120vh);opacity:0}
+}
+
+.card{
+width:90%;
+max-width:420px;
+text-align:center;
+padding:34px;
+border-radius:22px;
+background:rgba(255,255,255,0.04);
+backdrop-filter:blur(12px);
+box-shadow:0 40px 100px rgba(0,0,0,.7);
+animation:heartbeat 3s ease-in-out infinite;
+}
+
+@keyframes heartbeat{
+0%{transform:scale(1)}
+50%{transform:scale(1.02)}
+100%{transform:scale(1)}
+}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:28px;
+margin-bottom:18px;
+}
+
+p{
+font-size:15px;
+line-height:1.75;
+opacity:0;
+}
+
+.tap{
+margin-top:12px;
+font-size:12px;
+opacity:.7;
+}
+
+button{
+margin-top:22px;
+padding:10px 20px;
+border:none;
+border-radius:30px;
+background:#ff8fab;
+color:white;
+font-family:'Poppins';
+font-size:14px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>Neha 🤍</h1>
+
+<p id="msg">
+I know you haven't been feeling well… and these last couple of days we didn’t really talk the way we usually do.
+
+But even in that quiet space… something never changed.
+
+You’re still the person my heart thinks about without trying.
+
+Even when we don’t talk much… even when the days feel a little distant…  
+my feelings for you stay exactly the same.
+
+So right now, don’t worry about conversations or anything else.
+
+Just rest… take care of yourself… and get better soon.
+
+Because somewhere here, someone is still thinking about you…  
+still caring about you…  
+and still loving you the same. ❤️
+</p>
+
+<div class="tap">tap once</div>
+
+<button onclick="location.reload()">Replay 💫</button>
+
+</div>
+
+<script>
+
+/* floating hearts */
+for(let i=0;i<20;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(6+Math.random()*6)+"s";
+h.style.fontSize=(12+Math.random()*12)+"px";
+document.body.appendChild(h);
+}
+
+/* typing message */
+const text=document.getElementById("msg");
+const content=text.textContent;
+text.textContent="";
+
+let i=0;
+
+document.body.addEventListener("click",()=>{
+
+text.style.opacity=1;
+
+let interval=setInterval(()=>{
+text.textContent+=content[i];
+i++;
+
+if(i>=content.length) clearInterval(interval);
+
+},38);
+
+},{once:true});
+
+</script>
+
+</body>
+</html>
